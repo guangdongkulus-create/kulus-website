@@ -1,136 +1,390 @@
 
 ---
+const whatsappNumber = "8613925478127";
+
 const products = [
   {
     number: "01",
     name: "Custom T-Shirts",
     category: "EVERYDAY TEAMWEAR",
-    description: "Custom T-shirts for teams, businesses, events and brands. Choose your preferred colors, fabrics, printing and logo details.",
+    description: "Custom T-shirts for clothing brands, businesses, events and teams. Develop your own styles with flexible fabric, color, printing and branding options.",
     image: "/images/tshirts-colors.jpg",
-    details: ["Custom colors and fabrics", "Logo printing", "Custom labels", "OEM and ODM"]
+    alt: "Custom colorful T-shirts for teams and clothing brands",
+    details: ["Custom fabrics and colors", "Screen printing and logo options", "Private labels and neck labels", "OEM and ODM development"]
   },
   {
     number: "02",
     name: "Custom Polo Shirts",
     category: "BUSINESS & TEAM POLOS",
-    description: "Custom polo shirts for companies, organizations, teams and brands, with flexible design and customization options.",
+    description: "Custom polo shirts for companies, organizations, sports teams and apparel brands, with flexible designs and branding options.",
     image: "/images/polo-colors.jpg",
-    details: ["Custom colors", "Logo embroidery or printing", "Fabric options", "Custom branding"]
+    alt: "Custom polo shirts in different colors",
+    details: ["Custom colors and fabrics", "Logo embroidery or printing", "Custom collars and details", "Private label branding"],
+    items: [
+      {
+        number: "K198",
+        name: "Custom Polo T-Shirt",
+        material: "100% Polyester",
+        fit: "Regular Fit",
+        sleeve: "Short Sleeve",
+        description: "Custom short-sleeve polo shirt made from 100% polyester, suitable for businesses, teams and apparel brands.",
+        image: "/images/products/K198-colors.png",
+        gallery: [
+          "/images/products/K198-colors.png",
+          "/images/products/K198-back.png",
+          "/images/products/K198-detail.png"
+        ],
+        colors: ["Multiple Colors"],
+        features: ["100% Polyester", "Regular fit", "Short sleeve", "Printing", "Embroidery", "Heat transfer", "Direct printing"]
+      }
+    ]
   },
   {
     number: "03",
     name: "Hoodies & Sweatshirts",
     category: "CASUAL TEAMWEAR",
-    description: "Custom hoodies and sweatshirts for teams, communities, businesses and clothing brands.",
+    description: "Custom hoodies and sweatshirts for clothing brands, teams, communities and businesses. Create distinctive styles for your collection.",
     image: "/images/hoodies-colors.jpg",
-    details: ["Custom colors", "Fabric selection", "Printing and embroidery", "Custom labels"]
+    alt: "Custom hoodies and sweatshirts in multiple colors",
+    details: ["Custom fabrics and colors", "Printing and embroidery", "Custom labels and trims", "OEM and ODM solutions"]
   },
   {
     number: "04",
     name: "Sports Teamwear & Jerseys",
     category: "SPORTS & CLUBS",
-    description: "Customized teamwear and jerseys for sports clubs, teams and organizations.",
+    description: "Custom sports teamwear and jerseys for clubs, teams and organizations, designed around your team identity and requirements.",
     image: "/images/polo-green.jpg",
-    details: ["Custom team colors", "Team logos and numbers", "Custom designs", "OEM and ODM"]
+    alt: "Sports and team apparel customization reference",
+    details: ["Custom team colors and designs", "Team logos and numbers", "Fabric and sizing options", "Custom team collections"]
   },
   {
     number: "05",
     name: "Workwear & Uniforms",
     category: "BUSINESS UNIFORMS",
-    description: "Custom workwear and uniforms for businesses and professional teams.",
+    description: "Custom workwear and uniforms for businesses and professional teams, with practical design and company branding options.",
     image: "/images/factory-sewing-line.jpg",
-    details: ["Custom uniform designs", "Company branding", "Fabric options", "Custom sizing"]
+    alt: "Garment production and sewing line",
+    details: ["Custom uniform designs", "Company logos and branding", "Fabric and color selection", "Custom sizing options"]
   },
   {
     number: "06",
     name: "Jackets & Vests",
     category: "OUTERWEAR",
-    description: "Customized jackets and vests for teams, companies and organizations.",
+    description: "Custom jackets and vests for companies, teams and apparel brands. Develop outerwear styles with your preferred materials and details.",
     image: "/images/hoodies-gray.jpg",
-    details: ["Custom colors", "Logo application", "Fabric options", "Custom details"]
+    alt: "Custom outerwear apparel reference",
+    details: ["Custom colors and materials", "Logo application", "Custom lining and details", "Private label options"]
   },
   {
     number: "07",
     name: "Team Accessories",
     category: "ACCESSORIES",
-    description: "Custom scarves, caps and accessories to complete your team's identity.",
+    description: "Custom accessories to complete your team or brand identity, including scarves, caps and other coordinated items.",
     image: "/images/fabric-details.jpg",
-    details: ["Custom colors", "Logo application", "Custom designs", "Team branding"]
+    alt: "Apparel fabric and material detail",
+    details: ["Custom colors and designs", "Logo application", "Custom branding", "Coordinated team accessories"]
   }
 ];
+
+const makeWhatsAppLink = (productName) => {
+  const message = `Hello KULUS, I am interested in ${productName}. Please share more information about your customization options, MOQ and quotation.`;
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+};
 ---
 
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Explore KULUS custom T-shirts, polo shirts, hoodies, sports teamwear, workwear, jackets and team accessories." />
-  <title>Products | KULUS Custom Teamwear</title>
+  <meta name="description" content="Explore KULUS custom T-shirts, polo shirts, hoodies, sports teamwear, workwear, jackets and accessories. OEM and ODM custom apparel solutions for brands, businesses and teams." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#10283c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Custom Teamwear & Apparel Products | KULUS" />
+  <meta property="og:description" content="Discover custom apparel solutions from KULUS, including T-shirts, polo shirts, hoodies, uniforms and sports teamwear." />
+  <title>Custom Teamwear & Apparel Products | KULUS</title>
 </head>
 
 <body>
   <header class="header">
-    <a class="brand" href="/">
+    <a class="brand" href="/" aria-label="KULUS Home">
       <span class="brand-name">KULUS</span>
       <span class="brand-sub">CUSTOM TEAMWEAR</span>
     </a>
-    <nav>
+
+    <nav aria-label="Main navigation">
       <a href="/">Home</a>
-      <a href="/products">Products</a>
+      <a class="active" href="/products">Products</a>
       <a href="/#about">About Us</a>
       <a href="/#manufacturing">Manufacturing</a>
       <a href="/contact">Contact</a>
     </nav>
-    <a class="header-button" href="/#contact">GET IN TOUCH ↗</a>
+
+    <a class="header-button" href={makeWhatsAppLink("custom apparel")} target="_blank" rel="noopener noreferrer">
+      GET A QUOTE ↗
+    </a>
   </header>
 
   <main>
     <section class="page-hero">
-      <p class="eyebrow">KULUS · CUSTOM APPAREL SOLUTIONS</p>
-      <h1>PRODUCTS<br /><span>MADE FOR YOUR TEAM.</span></h1>
+      <div class="hero-content">
+        <p class="eyebrow">KULUS · CUSTOM APPAREL SOLUTIONS</p>
+        <h1>PRODUCTS<br /><span>MADE FOR YOUR BRAND.</span></h1>
+        <p class="hero-description">
+          Custom teamwear, uniforms and apparel solutions for businesses,
+          clothing brands, sports teams and organizations.
+          Bring your ideas to life with KULUS OEM and ODM services.
+        </p>
+        <a class="hero-button" href="#product-catalog">EXPLORE OUR PRODUCTS ↓</a>
+      </div>
+      <div class="hero-note">
+        <span>01 — 07</span>
+        <span>APPAREL COLLECTION</span>
+      </div>
+    </section>
+
+    <section class="intro">
+      <p class="eyebrow">BUILT AROUND YOUR IDEAS</p>
+      <h2>One Partner for Your<br />Custom Apparel Needs.</h2>
       <p>
-        Explore our custom apparel categories. From everyday teamwear
-        to business uniforms, bring your ideas to life with KULUS.
+        Whether you are developing a clothing collection, sourcing company
+        uniforms or creating team apparel, KULUS offers flexible customization
+        options to support your project from concept to production.
       </p>
     </section>
 
-    <section class="catalog">
+    <section class="catalog" id="product-catalog">
       <div class="catalog-heading">
         <div>
           <p class="eyebrow">OUR COLLECTION</p>
           <h2>Explore Our Products</h2>
         </div>
-        <p>Custom apparel solutions for teams, businesses and brands.</p>
+        <p>Discover apparel categories and customization possibilities for your business.</p>
       </div>
 
       <div class="product-grid">
         {products.map((product) => (
           <article class="product-card">
             <div class="image-wrap">
-              <img src={product.image} alt={product.name} loading="lazy" />
-              <span>{product.number}</span>
+              <img
+                src={product.image}
+                alt={product.alt}
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="product-number">{product.number}</span>
             </div>
+
             <div class="product-content">
               <p class="category">{product.category}</p>
               <h3>{product.name}</h3>
               <p class="description">{product.description}</p>
+
               <ul>
-                {product.details.map((detail) => <li>{detail}</li>)}
+                {product.details.map((detail) => (
+                  <li>{detail}</li>
+                ))}
               </ul>
-              <a href="/#contact">ASK ABOUT THIS PRODUCT ↗</a>
+
+              <a
+                class="product-link whatsapp-product-link"
+                href={makeWhatsAppLink(product.name)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Chat with KULUS about ${product.name} on WhatsApp`}
+              >
+                <span class="whatsapp-icon">◉</span>
+                <span>CHAT WITH US ON WHATSAPP</span>
+                <span class="whatsapp-arrow">↗</span>
+              </a>
             </div>
           </article>
         ))}
       </div>
     </section>
 
+    {products.map((category) => (
+      category.items?.map((item) => (
+        <section class="detail-product-section" aria-label={`${item.number} product details`}>
+          <div class="detail-product-card">
+            <div class="detail-product-gallery">
+              <img
+                class="detail-main-image"
+                data-gallery-main
+                src={item.image}
+                alt={`${item.number} ${item.name}`}
+                loading="lazy"
+              />
+              <div class="detail-thumbnails" aria-label={`${item.number} product images`}>
+                {item.gallery.map((photo, index) => (
+                  <button
+                    class:list={["detail-thumbnail-button", index === 0 && "is-active"]}
+                    type="button"
+                    data-gallery-thumb
+                    data-image-src={photo}
+                    data-image-alt={`${item.number} ${item.name} view ${index + 1}`}
+                    aria-label={`Show ${item.number} product image ${index + 1}`}
+                    aria-pressed={index === 0 ? "true" : "false"}
+                  >
+                    <img
+                      src={photo}
+                      alt=""
+                      loading="lazy"
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="detail-product-info">
+              <p class="category">{category.name} · PRODUCT STYLE</p>
+              <span class="detail-product-number">{item.number}</span>
+              <h3>{item.name}</h3>
+              <p class="description">{item.description}</p>
+
+              <div class="specification-grid">
+                <div><span>FABRIC</span><strong>{item.material}</strong></div>
+                <div><span>FIT</span><strong>{item.fit}</strong></div>
+                <div><span>SLEEVE</span><strong>{item.sleeve}</strong></div>
+              </div>
+
+              <h4>Customization &amp; Features</h4>
+              <ul class="detail-features">
+                {item.features.map((feature) => <li>{feature}</li>)}
+              </ul>
+
+              <section class="k198-custom-options" aria-label="K198 customization options">
+                <h4>Customization Options</h4>
+                <div class="custom-option-grid">
+                  <article>
+                    <h5>Fabric &amp; Material</h5>
+                    <p>{item.material}</p>
+                  </article>
+                  <article>
+                    <h5>Available Colors</h5>
+                    <p>Multiple colors available. Custom color requirements can be discussed.</p>
+                  </article>
+                  <article>
+                    <h5>Logo Customization</h5>
+                    <p>Custom logo available.</p>
+                  </article>
+                  <article>
+                    <h5>Printing &amp; Embroidery</h5>
+                    <p>Printing, embroidery, heat transfer and direct printing.</p>
+                  </article>
+                  <article>
+                    <h5>Size Options</h5>
+                    <p>European sizes: XXS–2XL.</p>
+                  </article>
+                </div>
+              </section>
+
+              <section class="k198-size-chart" aria-label="K198 European size chart">
+                <h4>European Size Chart</h4>
+                <p class="size-chart-note">Please use the garment measurements below when selecting a size.</p>
+                <div class="size-chart-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>EU Size</th>
+                        <th>Length (cm)</th>
+                        <th>Bust (cm)</th>
+                        <th>Shoulder (cm)</th>
+                        <th>Sleeve (cm)</th>
+                        <th>Recommended Height (cm)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>XXS</td><td>65</td><td>94</td><td>40</td><td>18</td><td>160–165</td></tr>
+                      <tr><td>XS</td><td>67</td><td>98</td><td>42</td><td>19</td><td>165–170</td></tr>
+                      <tr><td>S</td><td>69</td><td>102</td><td>44</td><td>20</td><td>170–175</td></tr>
+                      <tr><td>M</td><td>71</td><td>106</td><td>46</td><td>21</td><td>175–180</td></tr>
+                      <tr><td>L</td><td>73</td><td>110</td><td>48</td><td>22</td><td>180–185</td></tr>
+                      <tr><td>XL</td><td>75</td><td>114</td><td>50</td><td>23</td><td>185–190</td></tr>
+                      <tr><td>2XL</td><td>77</td><td>120</td><td>52</td><td>24</td><td>190–195</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="size-chart-footnote">
+                  Note: Manual measurements may vary by 1–3 cm. Height recommendations are for reference only.
+                  Please refer to garment measurements when selecting your size.
+                </p>
+              </section>
+
+              <a
+                class="product-link whatsapp-product-link"
+                href={makeWhatsAppLink(`${item.number} ${item.name}`)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="whatsapp-icon">◉</span>
+                <span>INQUIRE ABOUT {item.number} ON WHATSAPP</span>
+                <span class="whatsapp-arrow">↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      ))
+    ))}
+
+    <section class="customization">
+      <div class="customization-heading">
+        <p class="eyebrow">MADE TO YOUR SPECIFICATIONS</p>
+        <h2>Make It Yours.<br /><span>From Design to Details.</span></h2>
+        <p>
+          Develop apparel that reflects your brand identity.
+          Discuss your requirements with our team and explore
+          customization options for your project.
+        </p>
+      </div>
+
+      <div class="customization-grid">
+        <article>
+          <span>01</span>
+          <h3>Fabric & Materials</h3>
+          <p>Discuss fabric choices, textures, weights and material requirements.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Colors & Design</h3>
+          <p>Develop custom colors, styles and design details for your collection.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Logo & Branding</h3>
+          <p>Explore printing, embroidery, labels and other branding options.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>OEM & ODM</h3>
+          <p>Discuss product development and customization based on your project.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="process">
+      <p class="eyebrow">HOW WE WORK</p>
+      <h2>A Clear Path to Your Custom Apparel.</h2>
+      <div class="process-grid">
+        <article><span>01</span><h3>Inquiry</h3><p>Share your product ideas and requirements.</p></article>
+        <article><span>02</span><h3>Discussion</h3><p>Discuss designs, materials and customization.</p></article>
+        <article><span>03</span><h3>Development</h3><p>Review product specifications and sample requirements.</p></article>
+        <article><span>04</span><h3>Production</h3><p>Coordinate production and quality requirements.</p></article>
+      </div>
+    </section>
+
     <section class="inquiry">
       <p class="eyebrow">HAVE A CUSTOM PROJECT?</p>
-      <h2>LET'S CREATE<br />YOUR TEAM IDENTITY.</h2>
-      <p>Tell us what you need. Our team is ready to discuss your project.</p>
-      <a href="https://wa.me/8613925478127" target="_blank" rel="noopener noreferrer">
+      <h2>LET'S CREATE<br />SOMETHING TOGETHER.</h2>
+      <p>
+        Tell us about your products, estimated quantities and customization needs.
+        Contact KULUS to discuss your project.
+      </p>
+      <a href={makeWhatsAppLink("a custom apparel project")} target="_blank" rel="noopener noreferrer">
+        <span class="whatsapp-symbol">◉</span>
         CHAT WITH KULUS ON WHATSAPP ↗
       </a>
+      <small>OEM · ODM · CUSTOM TEAMWEAR</small>
     </section>
   </main>
 
@@ -142,20 +396,53 @@ const products = [
     </div>
     <a href="/">BACK TO HOME ↑</a>
   </footer>
+
+  <script>
+    document.querySelectorAll(".detail-product-gallery").forEach((gallery) => {
+      const mainImage = gallery.querySelector("[data-gallery-main]");
+      const thumbnails = gallery.querySelectorAll("[data-gallery-thumb]");
+
+      thumbnails.forEach((thumbnail) => {
+        thumbnail.addEventListener("click", () => {
+          const nextSrc = thumbnail.getAttribute("data-image-src");
+          const nextAlt = thumbnail.getAttribute("data-image-alt");
+
+          if (!nextSrc || !mainImage) return;
+
+          mainImage.src = nextSrc;
+          mainImage.alt = nextAlt || "Product image";
+
+          thumbnails.forEach((button) => {
+            const active = button === thumbnail;
+            button.classList.toggle("is-active", active);
+            button.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+        });
+      });
+    });
+  </script>
+
 </body>
 </html>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 :root {
   --navy: #10283c;
   --blue: #24465f;
   --light: #f3f5f6;
   --muted: #71808b;
+  --white: #ffffff;
+  --whatsapp: #168653;
+  --whatsapp-hover: #116b42;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
@@ -163,7 +450,10 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-a { color: inherit; text-decoration: none; }
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
 .header {
   min-height: 88px;
@@ -175,7 +465,10 @@ a { color: inherit; text-decoration: none; }
   background: white;
 }
 
-.brand { display: flex; flex-direction: column; }
+.brand {
+  display: flex;
+  flex-direction: column;
+}
 
 .brand-name {
   color: var(--navy);
@@ -191,11 +484,21 @@ a { color: inherit; text-decoration: none; }
   color: var(--muted);
 }
 
-nav { display: flex; gap: 28px; }
+nav {
+  display: flex;
+  gap: 28px;
+}
 
 nav a {
   font-size: 12px;
   color: #425260;
+  transition: color .2s;
+}
+
+nav a:hover,
+nav a.active {
+  color: #10283c;
+  font-weight: bold;
 }
 
 .header-button {
@@ -204,12 +507,27 @@ nav a {
   padding: 15px 22px;
   font-size: 10px;
   letter-spacing: 1px;
+  transition: background .2s;
+}
+
+.header-button:hover {
+  background: var(--blue);
 }
 
 .page-hero {
-  padding: 100px 10%;
+  min-height: 460px;
+  padding: 90px 10% 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  position: relative;
   color: white;
   background: linear-gradient(110deg, #10283c, #35556b);
+}
+
+.hero-content {
+  max-width: 750px;
 }
 
 .eyebrow {
@@ -226,18 +544,64 @@ nav a {
   letter-spacing: -2px;
 }
 
-.page-hero h1 span { color: #b5c8d5; }
+.page-hero h1 span {
+  color: #b5c8d5;
+}
 
-.page-hero > p:last-child {
-  max-width: 570px;
+.hero-description {
+  max-width: 590px;
   color: #d4dfe6;
   font-size: 14px;
+  line-height: 1.9;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 16px 22px;
+  background: white;
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.hero-note {
+  position: absolute;
+  bottom: 28px;
+  right: 10%;
+  display: flex;
+  gap: 20px;
+  color: #b5c8d5;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.intro {
+  padding: 85px 10%;
+  text-align: center;
+  background: white;
+}
+
+.intro h2 {
+  margin: 18px 0;
+  color: var(--navy);
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.2;
+}
+
+.intro > p:last-child {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 13px;
   line-height: 1.9;
 }
 
 .catalog {
   padding: 85px 10%;
   background: var(--light);
+  scroll-margin-top: 25px;
 }
 
 .catalog-heading {
@@ -255,8 +619,10 @@ nav a {
 }
 
 .catalog-heading > p {
+  max-width: 330px;
   color: var(--muted);
   font-size: 13px;
+  line-height: 1.8;
 }
 
 .product-grid {
@@ -268,6 +634,14 @@ nav a {
 .product-card {
   background: white;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px rgba(16, 40, 60, .08);
 }
 
 .image-wrap {
@@ -284,9 +658,11 @@ nav a {
   transition: transform .4s;
 }
 
-.product-card:hover img { transform: scale(1.04); }
+.product-card:hover img {
+  transform: scale(1.04);
+}
 
-.image-wrap span {
+.product-number {
   position: absolute;
   top: 14px;
   left: 14px;
@@ -296,7 +672,12 @@ nav a {
   font-size: 10px;
 }
 
-.product-content { padding: 24px; }
+.product-content {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
 
 .category {
   color: #8a9aa6;
@@ -308,11 +689,12 @@ nav a {
 .product-content h3 {
   color: var(--navy);
   font-size: 20px;
+  line-height: 1.35;
   margin: 12px 0;
 }
 
 .description {
-  min-height: 78px;
+  min-height: 85px;
   color: var(--muted);
   font-size: 12px;
   line-height: 1.8;
@@ -323,17 +705,138 @@ nav a {
   color: #536571;
   font-size: 11px;
   line-height: 2;
+  margin: 15px 0 25px;
+}
+
+.product-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 15px 12px;
+  border: none;
+  border-radius: 4px;
+  background: var(--whatsapp);
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-align: center;
+  transition: background .2s, transform .2s;
+}
+
+.product-link:hover {
+  background: var(--whatsapp-hover);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.whatsapp-icon {
+  font-size: 17px;
+}
+
+.whatsapp-arrow {
+  font-size: 15px;
+}
+
+.customization {
+  padding: 90px 10%;
+  background: white;
+}
+
+.customization-heading {
+  max-width: 650px;
+}
+
+.customization-heading h2 {
+  color: var(--navy);
+  font-size: clamp(35px, 5vw, 52px);
+  line-height: 1.15;
   margin: 20px 0;
 }
 
-.product-content > a {
-  display: inline-block;
-  border-bottom: 1px solid #8297a7;
-  padding-bottom: 8px;
+.customization-heading h2 span {
+  color: #7890a2;
+}
+
+.customization-heading > p:last-child {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.customization-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 45px;
+}
+
+.customization-grid article {
+  padding: 25px 20px;
+  background: var(--light);
+  min-height: 190px;
+}
+
+.customization-grid article > span {
+  color: #8ba3b5;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.customization-grid h3 {
   color: var(--navy);
-  font-size: 9px;
-  font-weight: bold;
-  letter-spacing: 1px;
+  font-size: 16px;
+  margin: 18px 0 10px;
+}
+
+.customization-grid p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.process {
+  padding: 85px 10%;
+  background: var(--light);
+}
+
+.process > h2 {
+  max-width: 600px;
+  color: var(--navy);
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.2;
+  margin: 15px 0 40px;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.process-grid article {
+  border-top: 1px solid #b8c5ce;
+  padding-top: 20px;
+}
+
+.process-grid article > span {
+  color: #7890a2;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.process-grid h3 {
+  color: var(--navy);
+  font-size: 17px;
+  margin: 16px 0 8px;
+}
+
+.process-grid p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
 }
 
 .inquiry {
@@ -344,25 +847,47 @@ nav a {
 }
 
 .inquiry h2 {
-  font-size: clamp(40px, 6vw, 65px);
+  font-size: clamp(36px, 6vw, 65px);
   line-height: 1.1;
   margin: 20px 0;
 }
 
 .inquiry > p:not(.eyebrow) {
+  max-width: 550px;
+  margin: 0 auto;
   color: #c3d0d9;
   font-size: 13px;
+  line-height: 1.9;
 }
 
 .inquiry > a {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 17px 25px;
-  background: white;
-  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 18px 25px;
+  background: var(--whatsapp);
+  color: white;
   font-size: 10px;
   font-weight: bold;
   letter-spacing: 1px;
+  transition: background .2s;
+}
+
+.inquiry > a:hover {
+  background: var(--whatsapp-hover);
+}
+
+.whatsapp-symbol {
+  font-size: 17px;
+}
+
+.inquiry small {
+  display: block;
+  margin-top: 22px;
+  color: #8ba3b5;
+  font-size: 9px;
+  letter-spacing: 3px;
 }
 
 footer {
@@ -391,18 +916,370 @@ footer a {
   letter-spacing: 1px;
 }
 
-@media (max-width: 850px) {
-  .header { flex-wrap: wrap; padding: 18px 6%; }
-  nav { order: 3; width: 100%; justify-content: space-between; gap: 10px; }
-  nav a { font-size: 10px; }
-  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .catalog-heading { align-items: start; flex-direction: column; }
+@media (max-width: 950px) {
+  .header {
+    flex-wrap: wrap;
+    padding: 18px 6%;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 10px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .customization-grid,
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 520px) {
-  .product-grid { grid-template-columns: 1fr; }
-  .page-hero, .catalog { padding: 65px 7%; }
-  .image-wrap { height: 280px; }
-  footer { align-items: flex-start; flex-direction: column; }
+  .header {
+    gap: 15px;
+  }
+
+  .brand-name {
+    font-size: 24px;
+  }
+
+  .header-button {
+    padding: 12px 14px;
+    font-size: 9px;
+  }
+
+  nav {
+    overflow-x: auto;
+    padding: 5px 0;
+  }
+
+  nav a {
+    white-space: nowrap;
+  }
+
+  .page-hero {
+    min-height: 410px;
+    padding: 65px 7%;
+  }
+
+  .page-hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .hero-note {
+    right: 7%;
+    bottom: 18px;
+    gap: 12px;
+    font-size: 8px;
+  }
+
+  .intro,
+  .catalog,
+  .customization,
+  .process {
+    padding: 65px 7%;
+  }
+
+  .catalog-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .catalog-heading h2 {
+    font-size: 31px;
+  }
+
+  .product-grid,
+  .customization-grid,
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .image-wrap {
+    height: 280px;
+  }
+
+  .description {
+    min-height: auto;
+  }
+
+  .inquiry {
+    padding: 75px 7%;
+  }
+
+  .inquiry > a {
+    font-size: 9px;
+    padding: 16px;
+  }
+
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 35px 7%;
+  }
 }
+.detail-product-section {
+  padding: 55px 10%;
+  background: #f3f5f6;
+}
+
+.detail-product-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  padding: 30px;
+  margin-top: 15px;
+  background: white;
+  border: 1px solid #e1e7eb;
+}
+
+.detail-product-gallery {
+  min-width: 0;
+}
+
+.detail-main-image {
+  display: block;
+  width: 100%;
+  height: 360px;
+  object-fit: contain;
+  background: #f3f5f6;
+}
+
+.detail-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.detail-thumbnails img {
+  width: 100%;
+  height: 110px;
+  object-fit: contain;
+  background: #f3f5f6;
+}
+
+.detail-product-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.detail-product-number {
+  display: inline-block;
+  padding: 7px 12px;
+  margin: 8px 0;
+  background: #edf2f5;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.detail-product-info h3 {
+  margin: 10px 0;
+  color: var(--navy);
+  font-size: 28px;
+}
+
+.specification-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.specification-grid div {
+  padding: 14px 10px;
+  background: var(--light);
+}
+
+.specification-grid span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.specification-grid strong {
+  color: var(--navy);
+  font-size: 11px;
+}
+
+.detail-product-info h4 {
+  color: var(--navy);
+  margin: 10px 0;
+}
+
+.detail-features {
+  padding-left: 18px;
+  color: #536571;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.detail-color {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.detail-product-info .product-link {
+  width: 100%;
+}
+
+.k198-custom-options,
+.k198-size-chart {
+  width: 100%;
+  margin: 18px 0 8px;
+}
+
+.k198-custom-options h4,
+.k198-size-chart h4 {
+  margin: 12px 0;
+  color: var(--navy);
+  font-size: 17px;
+}
+
+.custom-option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.custom-option-grid article {
+  padding: 13px;
+  background: var(--light);
+  border: 1px solid #e7ecef;
+}
+
+.custom-option-grid h5 {
+  margin: 0 0 7px;
+  color: var(--navy);
+  font-size: 11px;
+}
+
+.custom-option-grid p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.size-chart-note,
+.size-chart-footnote {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.size-chart-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e1e7eb;
+}
+
+.k198-size-chart table {
+  width: 100%;
+  min-width: 570px;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 11px;
+  text-align: center;
+}
+
+.k198-size-chart th,
+.k198-size-chart td {
+  padding: 10px 8px;
+  border: 1px solid #e1e7eb;
+  white-space: nowrap;
+}
+
+.k198-size-chart th {
+  background: #eaf0f3;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.k198-size-chart td:first-child {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.size-chart-footnote {
+  margin-top: 9px;
+}
+
+@media (max-width: 700px) {
+  .detail-product-section {
+    padding: 35px 7%;
+  }
+
+  .detail-product-card {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 22px;
+  }
+
+  .detail-main-image {
+    height: 280px;
+  }
+
+  .detail-thumbnails img {
+    height: 85px;
+  }
+
+  .detail-product-info h3 {
+    font-size: 23px;
+  }
+
+  .custom-option-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.detail-thumbnail-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid transparent;
+  background: #f3f5f6;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.detail-thumbnail-button img {
+  display: block;
+  width: 100%;
+  height: 110px;
+  object-fit: contain;
+}
+
+.detail-thumbnail-button:hover,
+.detail-thumbnail-button.is-active {
+  border-color: var(--whatsapp);
+}
+
+.detail-thumbnail-button:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .detail-thumbnail-button img {
+    height: 85px;
+  }
+}
+
 </style>
